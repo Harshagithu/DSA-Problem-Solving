@@ -1,0 +1,61 @@
+
+Input :- s = "abcabcbb"
+
+Output :- 3
+
+Brute Force :-
+==============
+
+func(s,n)
+{
+ int maxlen=-1;
+ for(int i=0;i<n;i++)
+ {
+  int len=0;
+  int hash[]=new int[256];
+  for(int j=i;j<n;j++)
+  {
+   char ch=s.charAt(j);
+   if(hash[ch]==1)break;
+   hash[ch]++;
+   len++;
+  }
+  maxlen=Math.max(maxlen,len);
+}
+return maxlen;
+}
+
+Time Complexity :- O(n^2)
+Space Complexity :- O(1)
+
+Optimal Approach :-
+===================
+
+int lengthOfLongestSubstring(String s) {
+        int maxlen=0;
+        int l=0,r=0;
+        int n=s.length();
+        int hash[]=new int[256];
+        Arrays.fill(hash,-1);
+        while(r<n) {
+            if(l<=hash[s.charAt(r)]) {
+                l=hash[s.charAt(r)]+1;
+            }
+            hash[s.charAt(r)]=r;
+            if(r-l+1>maxlen) {
+                maxlen=r-l+1;
+            }
+            r++;
+        }
+        return maxlen;
+    }
+
+Time Complexity :- O(n)
+Space Complexity :- O(1)
+
+
+
+
+
+
+
