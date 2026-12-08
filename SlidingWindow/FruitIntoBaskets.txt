@@ -1,0 +1,86 @@
+
+Input :- fruits = [1,2,3,2,2]
+
+Output :- 4
+
+Explanation :- We can pick from trees [2,3,2,2].
+If we had started at the first tree, we would only pick from trees [1,2].
+
+Brute Force:-
+=============
+func(fruits,n)
+{
+ int maxlen=-1;
+ for(int i=0;i<n;i++)
+ {
+   Map<Integer,Integer> hm=new HashMap<>();
+   for(int j=i;j<n;j++)
+   {
+    hm.put(fruits[i],hm.getOrDefault(fruits[i],0)+1);
+    if(hm.size()>2)
+    {
+      break;
+    }
+   }
+   maxlen=Math.max(maxlen,j-i+1);
+ }
+ return maxlen;
+}
+
+Time Complexity :- O(n^2)
+Space Complexity :- O(n)
+
+Better Approach :-
+==================
+int totalFruit(int[] fruits) {
+        int l=0,r=0,n=fruits.length,maxlen=0;
+        HashMap<Integer,Integer> hm=new HashMap<>();
+        while(r<n)
+        {
+            hm.put(fruits[r],hm.getOrDefault(fruits[r],0)+1);
+            while(hm.size()>2)
+            {
+                hm.put(fruits[l],hm.get(fruits[l])-1);
+                if(hm.get(fruits[l])==0)
+                {
+                    hm.remove(fruits[l]);
+                }
+                l++;
+            }
+            maxlen=Math.max(maxlen,r-l+1);
+            r++;
+        }
+        return maxlen;
+    }
+
+Time Complexity :- O(2*n)
+Space Complexity :- O(1)
+
+Optimal Approach :-
+===================
+int totalFruit(int[] fruits) {
+        int l=0,r=0,n=fruits.length,maxlen=0;
+        HashMap<Integer,Integer> hm=new HashMap<>();
+        while(r<n)
+        {
+            hm.put(fruits[r],hm.getOrDefault(fruits[r],0)+1);
+            if(hm.size()>2)
+            {
+                hm.put(fruits[l],hm.get(fruits[l])-1);
+                if(hm.get(fruits[l])==0)
+                {
+                    hm.remove(fruits[l]);
+                }
+                l++;
+            }
+            maxlen=Math.max(maxlen,r-l+1);
+            r++;
+        }
+        return maxlen;
+    }
+
+Time Complexity :- O(n)
+Space Complexity :- O(1)
+
+
+
