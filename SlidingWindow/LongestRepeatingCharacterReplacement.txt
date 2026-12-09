@@ -1,0 +1,66 @@
+
+
+Input :- s = "ABAB", k = 2
+
+Output :- 4
+
+Explanation :- We can replace both 'A' characters with 'B', or both 'B' characters with 'A'. So the whole string can become one repeating character.
+
+Code :-
+=======
+
+int characterReplacement(String s, int k) {
+        int n = s.length();
+ 
+        // No valid substring can exist
+        // for these input conditions.
+        if (n == 0 || k < 0) {
+            return 0;
+        }
+ 
+        int[] frequency = new int[26];
+ 
+        int left = 0;
+        int maxFrequency = 0;
+        int maxLength = 0;
+ 
+        // Expand the window with right.
+        for (int right = 0; right < n; right++) {
+            int index = s.charAt(right) - 'A';
+            frequency[index]++;
+ 
+            maxFrequency = Math.max(
+                maxFrequency,
+                frequency[index]
+            );
+ 
+            int currentLength =
+                right - left + 1;
+ 
+            // Shrink once when the window
+            // needs too many replacements.
+            if (currentLength - maxFrequency > k) {
+                frequency[
+                    s.charAt(left) - 'A'
+                ]--;
+ 
+                left++;
+            }
+ 
+            // Measure the adjusted
+            // window after possible shrinking.
+            currentLength =
+                right - left + 1;
+ 
+            maxLength = Math.max(
+                maxLength,
+                currentLength
+            );
+        }
+ 
+        return maxLength;
+    }
+
+Time Complexity :- O(n)
+Space Complexity :- O(26)
+
