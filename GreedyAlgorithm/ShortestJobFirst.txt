@@ -1,0 +1,32 @@
+
+
+Input :- bt[] = [4,3,7,1,2]
+
+Output :- 4
+
+Explanation :- After sorting burst times by shortest job policy, calculated average waiting time is 4.
+
+Input :- bt[] = [1,2,3,4]
+
+Output :- 2
+
+Explanation :- After sorting burst times by shortest job policy, calculated average waiting time is 2.
+
+Code :-
+=======
+
+int solve(int bt[]) {
+       int n=bt.length;
+       int time=0,wtime=0;
+       Arrays.sort(bt);
+       for(int i=0;i<n;i++)
+       {
+           wtime+=time;
+           time+=bt[i];
+       }
+       return wtime/n;
+    }
+
+Time Complexity :- O(n)
+Space Complexity :- O(1)
+
