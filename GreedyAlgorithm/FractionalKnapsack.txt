@@ -1,0 +1,49 @@
+
+
+Input :- val[] = [60, 100, 120], wt[] = [10, 20, 30], capacity = 50
+
+Output :- 240.000000
+
+Input :- val[] = [500], wt[] = [30], capacity = 10
+Output :- 166.670000
+
+Code :-
+=======
+
+class Bag
+    {
+        int value;
+        int weight;
+        public Bag(int value,int weight)
+        {
+            this.value=value;
+            this.weight=weight;
+        }
+    }
+    public double fractionalKnapsack(int[] val, int[] wt, int capacity) {
+        List<Bag> arr=new ArrayList<>();
+        int n=val.length;
+        for(int i=0;i<n;i++)
+        {
+            arr.add(new Bag(val[i],wt[i]));
+        }
+        Collections.sort(arr,(a,b)->Double.compare((double)b.value/b.weight,(double)a.value/a.weight));
+        double maxi=0.0;
+        for(int i=0;i<n;i++)
+        {
+            if(arr.get(i).weight<=capacity)
+            {
+                maxi=maxi+arr.get(i).value;
+                capacity=capacity-arr.get(i).weight;
+            }
+            else
+            {
+                maxi=maxi+(((double)arr.get(i).value/arr.get(i).weight)*capacity);
+                break;
+            }
+        }
+        return maxi;
+    }
+
+Time Complexity :- O(nlogn) + O(n)
+Space Complexity :- O(1)
