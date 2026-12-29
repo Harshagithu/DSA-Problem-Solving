@@ -1,0 +1,107 @@
+
+
+Input :- Head: 4->5->6
+
+Output :- 457
+
+Input :- Head: 1->2->3
+
+Output :- 124
+
+Base Code :-
+============
+
+class Node{
+    int data;
+    Node next;
+
+    Node(int x){
+        data = x;
+        next = null;
+    }
+}
+
+Brute Force :-
+==============
+
+public Node reverseList(Node head) { 
+           Node curr=head;
+           Node prev=null;
+           while(curr!=null)
+           {
+            Node nextNode=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=nextNode;
+           }
+           return prev;
+        }
+    public Node addOne(Node head) {
+        Node revHead=reverseList(head);
+        Node temp=revHead;
+        int carry=1;
+        while(temp!=null)
+        {
+            temp.data=temp.data+carry;
+            if(temp.data<10)
+            {
+                carry=0;
+                break;
+            }
+            else
+            {
+                temp.data=0;
+                carry=1;
+            }
+            temp=temp.next;
+        }
+        if(carry==1)
+        {
+            Node newNode=new Node(1);
+            head=reverseList(revHead);
+            newNode.next=head;
+            return newNode;
+        }
+        head=reverseList(revHead);
+        return head;
+    }
+
+Time Complexity :- O(3*n)
+Space Complexity :- O(n)
+
+Optimal Approach :-
+===================
+
+public Node addOne(Node head) {
+        int carry=helper(head);
+        if(carry==1)
+        {
+            Node newNode=new Node(1);
+            newNode.next=head;
+            return newNode;
+        }
+        return head;
+    }
+    public int helper(Node temp)
+    {
+        if(temp==null)
+        {
+            return 1;
+        }
+        int carry=helper(temp.next);
+        temp.data=temp.data+carry;
+        if(temp.data<10)
+        {
+            return 0;
+        }
+        temp.data=0;
+        return 1;
+    }
+
+Time Complexity :- O(n)
+Space Complexity :- O(1)
+
+
+
+
+
