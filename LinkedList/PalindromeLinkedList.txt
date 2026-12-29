@@ -1,0 +1,93 @@
+
+
+Input :- head = [1,2,2,1]
+
+Output :- true
+
+Input :- head = [1,2]
+
+Output :- false
+
+Base Code :-
+============
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+
+Brute Force :-
+==============
+
+public boolean isPalindrome(ListNode head) {
+        Stack<Integer> stack=new Stack<>();
+        ListNode temp=head;
+        while(temp!=null)
+        {
+            stack.push(temp.val);
+            temp=temp.next;
+        }
+        temp=head;
+        while(temp!=null)
+        {
+            if(temp.val!=stack.peek())
+            {
+                return false;
+            }
+            stack.pop();
+            temp=temp.next;
+        }
+        return true;
+    }
+
+Time Complexity :- O(2*n)
+Space Complexity :- O(n)
+
+Optimal Approach :-
+===================
+
+public ListNode reverseList(ListNode head) { 
+       ListNode curr=head;
+       ListNode prev=null;
+       while(curr!=null)
+       {
+        ListNode nextNode=curr.next;
+        curr.next=prev;
+        prev=curr;
+        curr=nextNode;
+       }
+       return prev;
+    }
+    public boolean isPalindrome(ListNode head) {
+        ListNode slow=head,fast=head;
+        while(fast.next!=null&&fast.next.next!=null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        ListNode newHead=reverseList(slow.next);
+        ListNode first=head;
+        ListNode second=newHead;
+        while(second!=null)
+        {
+            if(first.val!=second.val)
+            {
+                newHead=reverseList(slow.next);
+                return false;
+            }
+            first=first.next;
+            second=second.next;
+        }
+        newHead=reverseList(slow.next);
+        return true;
+    }
+
+Time Complexity :- O(2*n)
+Space Complexity :- O(1)
+
