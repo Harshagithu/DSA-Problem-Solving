@@ -1,0 +1,88 @@
+
+
+Input :- head = [3,2,0,-4], pos = 1
+
+Output :- tail connects to node index 1
+
+Explanation :- There is a cycle in the linked list, where tail connects to the second node.
+
+Input :- head = [1,2], pos = 0
+
+Output :- tail connects to node index 0
+
+Explanation :- There is a cycle in the linked list, where tail connects to the first node.
+
+Input :- head = [1], pos = -1
+
+Output :- no cycle
+
+Explanation :- There is no cycle in the linked list.
+
+Base Code :-
+============
+
+/**
+ * Definition for singly-linked list.
+ * class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+
+Brute Force :-
+==============
+ public ListNode detectCycle(ListNode head) {
+        if(head==null||head.next==null) return null;
+        Map<ListNode,Integer> hm=new HashMap<>();
+        ListNode temp=head;
+        while(temp!=null)
+        {
+            if(hm.containsKey(temp))
+            {
+                return temp;
+            }
+            hm.put(temp,1);
+            temp=temp.next;
+        }
+        return null;
+    }
+
+Time Complexity :- O(n*2*logn)
+Space Complexity :- O(n)
+
+Optimal Approach :-
+===================
+    public ListNode detectCycle(ListNode head) {
+       if(head==null||head.next==null) return null;
+        ListNode slow=head,fast=head;
+        while(fast!=null&&fast.next!=null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast)
+            {
+                slow=head;
+                while(slow!=fast)
+                {
+                    slow=slow.next;
+                    fast=fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
+
+Time Complexity :- O(2*n)
+Space Complexity :- O(1)
+
+
+
+
+
+
+    
