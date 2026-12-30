@@ -1,0 +1,85 @@
+
+
+Input :- head = [1,2,3,4,5] , x = 2
+
+Output :- 4
+
+Explanation :- There exists a loop in the linked list 2 -> 3 -> 4 -> 5, the length of the loop is 4.
+
+Input :- head = [25,14,19,33,10] , x = 3
+
+Output :- 3
+
+Explanation :- There exists a loop in the linked list 19 -> 33 -> 10, the length of loop is 3.
+
+Input :- head = [1,2,3,4,5] , x = 0
+
+Output :- 0
+
+Explanation :- There is no loop.
+
+Base Code :-
+============
+/* Structure of Linked List Node
+class Node {
+    int data;
+    Node next;
+
+    Node(int x) {
+        data = x;
+        next = null;
+    }
+}*/
+
+Brute Force :-
+==============
+public int lengthOfLoop(Node head) {
+    if (head == null || head.next == null)
+      return 0;
+    Map<Node, Integer> hm = new HashMap<>();
+    Node temp = head;
+    int timer = 0;
+    while (temp != null) {
+      if (hm.containsKey(temp)) {
+        return timer - hm.get(temp) + 1;
+      }
+      timer++;
+      hm.put(temp, timer);
+      temp = temp.next;
+    }
+    return 0;
+  }
+
+Time Complexity :- O(n*2*logn)
+Space Complexity :- O(n)
+
+Optimal Approach :-
+===================
+public int findLength(Node slow, Node fast) {
+    int count = 1;
+    fast = fast.next;
+    while (slow != fast) {
+      count++;
+      fast = fast.next;
+    }
+    return count;
+  }
+  public int lengthOfLoop(Node head) {
+    if (head == null || head.next == null)
+      return 0;
+    Node slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+      slow = slow.next;
+      fast = fast.next.next;
+      if (slow == fast)
+        return findLength(slow, fast);
+    }
+    return 0;
+  }
+
+Time Complexity :- O(2*n)
+Space Complexity :- O(1)
+
+
+
+
