@@ -1,0 +1,56 @@
+
+
+Input :- head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
+
+Output :- [[7,null],[13,0],[11,4],[10,2],[1,0]]
+
+Input :- head = [[1,1],[2,1]]
+
+Output :- [[1,1],[2,1]]
+
+Input :- head = [[3,null],[3,0],[3,null]]
+
+Output :- [[3,null],[3,0],[3,null]]
+
+Base Code :-
+============
+/*
+// Definition for a Node.
+class Node {
+    int val;
+    Node next;
+    Node random;
+
+    public Node(int val) {
+        this.val = val;
+        this.next = null;
+        this.random = null;
+    }
+}
+*/
+
+Code :-
+=======
+public Node copyRandomList(Node head) {
+        Map<Node,Node> hm=new HashMap<>();
+        Node temp=head;
+        while(temp!=null)
+        {
+            hm.put(temp,new Node(temp.val));
+            temp=temp.next;
+        }
+        temp=head;
+        while(temp!=null)
+        {
+            Node copyNode=hm.get(temp);
+            copyNode.next=hm.get(temp.next);
+            copyNode.random=hm.get(temp.random);
+            temp=temp.next;
+        }
+        return hm.get(head);
+    }
+
+Time Complexity :- O(nlogn+n)
+Space Complexity :- O(n)
+
+
