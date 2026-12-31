@@ -1,0 +1,87 @@
+
+
+Input:
+
+Output: 5 -> 7 -> 8 -> 10 -> 19 -> 20 -> 22 -> 28 -> 40 -> 45.
+Explanation: 
+Bottom pointer of 5 is pointing to 7.
+Bottom pointer of 7 is pointing to 8.
+Bottom pointer of 10 is pointing to 20 and so on.
+So, after flattening the linked list the sorted list will be 
+5 -> 7 -> 8 -> 10 -> 19 -> 20 -> 22 -> 28 -> 40 -> 45.
+
+Input:
+
+Output: 5 -> 7 -> 8 -> 10 -> 19 -> 20 -> 22 -> 28 -> 40 -> 45.
+Explanation: 
+Bottom pointer of 5 is pointing to 7.
+Bottom pointer of 7 is pointing to 8.
+Bottom pointer of 10 is pointing to 20 and so on.
+So, after flattening the linked list the sorted list will be 
+5 -> 7 -> 8 -> 10 -> 19 -> 20 -> 22 -> 28 -> 40 -> 45.
+
+Base Code :-
+============
+
+/* Structure of Linked List Node
+class Node {
+    int data;
+    Node next;
+    Node bottom;
+
+    Node(int x) {
+        data = x;
+        next = null;
+        bottom = null;
+    }
+}*/
+
+Code :-
+=======
+
+public Node mergeTwoLists(Node list1, Node list2) {
+            if(list1==null&&list2==null)return null;
+            Node t1=list1,t2=list2;
+            Node dummyNode=new Node(-1);
+            Node temp=dummyNode;
+            while(t1!=null&&t2!=null)
+            {
+                if(t1.data<t2.data)
+                {
+                    temp.bottom=t1;
+                    temp=temp.bottom;
+                    t1=t1.bottom;
+                }
+                else
+                {
+                    temp.bottom=t2;
+                    temp=temp.bottom;
+                    t2=t2.bottom;
+                }
+                temp.next=null;
+            }
+            if(t1!=null)
+            {
+                temp.bottom=t1;
+            }
+            else
+            {
+                temp.bottom=t2;
+            }
+            return dummyNode.bottom;
+        }
+
+    public Node flatten(Node head) {
+        if(head==null||head.next==null) return head;
+        Node mergedHead=flatten(head.next);
+        head=mergeTwoLists(head,mergedHead);
+        return head;
+    }
+
+Time Complexity :- O(n*m)
+Space Complexity :- O(1)
+
+
+
+
+
