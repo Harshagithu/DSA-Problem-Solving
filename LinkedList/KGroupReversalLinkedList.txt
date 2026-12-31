@@ -1,0 +1,87 @@
+
+
+Input :- head = [1,2,3,4,5], k = 2
+
+Output :- [2,1,4,3,5]
+
+Input :- head = [1,2,3,4,5], k = 3
+
+Output :- [3,2,1,4,5]
+
+Base Code :-
+============
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+
+Code :-
+========
+ public ListNode reverseList(ListNode head) 
+    { 
+       ListNode curr=head;
+       ListNode prev=null;
+       while(curr!=null)
+       {
+        ListNode nextNode=curr.next;
+        curr.next=prev;
+        prev=curr;
+        curr=nextNode;
+       }
+       return prev;
+    }
+    public ListNode findKNode(ListNode head,int k)
+    {
+        ListNode temp=head;
+        k-=1;
+        while(temp!=null&&k>0)
+        {
+            k--;
+            temp=temp.next;
+        }
+        return temp;
+    }
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode temp=head;
+        ListNode prevNode=null;
+        while(temp!=null)
+        {
+            ListNode kthNode=findKNode(temp,k);
+            if(kthNode==null)
+            {
+                if(prevNode!=null)
+                {
+                    prevNode.next=temp;
+                }
+                break;
+            }
+            ListNode nextNode=kthNode.next;
+            kthNode.next=null;
+            reverseList(temp);
+            if(temp==head)
+            {
+                head=kthNode;
+            }
+            else
+            {
+                prevNode.next=kthNode;
+            }
+            prevNode=temp;
+            temp=nextNode;
+        }
+        return head;
+    }
+
+Time Complexity :- O(2*n)
+Space Complexity :- O(1)
+
+
+
+
