@@ -1,0 +1,83 @@
+
+
+Input :- root = [1,null,2,3]
+
+Output :- [1,2,3]
+
+Input :- root = [1,2,3,4,5,null,8,null,null,6,7,9]
+
+Output :- [1,2,4,5,6,7,3,8,9]
+
+Base Code :-
+============
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+
+ Recursion Approach :-
+ =====================
+public void dfs(TreeNode root,ArrayList<Integer> arr)
+    {
+        if(root==null)
+        {
+            return;
+        }
+        arr.add(root.val);
+        dfs(root.left,arr);
+        dfs(root.right,arr);
+    }
+    public List<Integer> preorderTraversal(TreeNode root) {
+        ArrayList<Integer> arr=new ArrayList<Integer>();
+        dfs(root,arr);
+        return arr;
+    }
+
+Time Complexity :- O(n)
+Space Complexity :- O(n)
+
+
+Iterative Approach :-
+=====================
+public List<Integer> preorderTraversal(TreeNode root) {
+        ArrayList<Integer> arr=new ArrayList<Integer>();
+        if(root==null) return arr;
+        Stack<TreeNode> stack=new Stack<>();
+        stack.push(root);
+        while(!stack.isEmpty())
+        {
+            TreeNode currentNode=stack.pop();
+            if(currentNode.right!=null)
+            {
+                stack.push(currentNode.right);
+            }
+            if(currentNode.left!=null)
+            {
+                stack.push(currentNode.left);
+            }
+            arr.add(currentNode.val);
+        }
+        return arr;
+    }
+
+Time Complexity :- O(n)
+Space Complexity :- O(n)
+
+
+
+
+
+
+
+
